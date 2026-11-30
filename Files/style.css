@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #111;
+  --pink: #e65e7d;
+  --paper: #fdfdfd;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #ededed;
+  color: var(--ink);
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.poster {
+  position: relative;
+  width: min(100vw, 556px);
+  aspect-ratio: 556 / 787;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper);
+  border-left: 1px solid #e8e8e8;
+  border-right: 1px solid #f0f0f0;
+}
+
+/* Small vertical page edges */
+.poster::before,
+.poster::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #ededed;
+  z-index: 5;
+}
+
+.poster::before { left: 4.1%; }
+.poster::after { left: 4.6%; }
+
+/* Top labels */
+.topline {
+  position: absolute;
+  top: 6.8%;
+  left: 8.5%;
+  right: 8.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 6;
+}
+
+.top-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(7px, 1.55vw, 11px);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.top-label i {
+  display: block;
+  width: 14px;
+  height: 4px;
+  background: var(--ink);
+}
+
+.top-label-right {
+  gap: 10px;
+}
+
+/* Main photo and overlapping pink geometric blocks */
+.hero {
+  position: absolute;
+  left: 20.8%;
+  top: 23.8%;
+  width: 59%;
+  height: 53.1%;
+}
+
+.portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.pink-block {
+  position: absolute;
+  background: var(--pink);
+  z-index: 1;
+}
+
+.pink-left {
+  width: 20.5%;
+  height: 7.6%;
+  left: -8.5%;
+  top: 24.5%;
+}
+
+.pink-bottom {
+  width: 94.5%;
+  height: 5.6%;
+  right: -7%;
+  bottom: -5.7%;
+}
+
+/* Large staggered typography over the portrait */
+.vertical-title {
+  position: absolute;
+  z-index: 4;
+  top: -19%;
+  left: 31%;
+  width: 48%;
+  height: 87%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #050505;
+  font-size: clamp(30px, 7.1vw, 56px);
+  font-weight: 800;
+  line-height: 1.19;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+.vertical-title > span {
+  display: block;
+}
+
+.vertical-title .pair {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.vertical-title .pair b {
+  font-weight: 800;
+}
+
+/* Vertical side captions */
+.side-label {
+  position: absolute;
+  top: 44.2%;
+  z-index: 6;
+  writing-mode: vertical-rl;
+  font-size: clamp(7px, 1.55vw, 11px);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.side-left {
+  left: 9.2%;
+  transform: rotate(180deg);
+}
+
+.side-right {
+  right: 8.5%;
+}
+
+/* Bottom title and subtitle */
+.poster-footer {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 6.4%;
+  text-align: center;
+  z-index: 6;
+}
+
+.poster-footer h1 {
+  margin: 0 0 3.2%;
+  font-size: clamp(11px, 2.65vw, 16px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.poster-footer p {
+  margin: 0;
+  color: #969696;
+  font-size: clamp(8px, 1.9vw, 12px);
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 1.2px;
+}
+
+/* Keep the composition proportional on wide screens */
+@media (min-width: 557px) {
+  .poster {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@media (max-width: 380px) {
+  .top-label { letter-spacing: 1.3px; }
+  .vertical-title { font-size: 7.1vw; }
+  .poster-footer p { letter-spacing: .8px; }
+}
